@@ -8,7 +8,7 @@
 <title>Sillage — Cocktails & Vinyl</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400&amp;family=Fraunces:ital,opsz,wght@0,9..144,200;1,9..144,200&amp;display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#081518;--paper:#f1ead9;--muted:#adbeb9;--red:#f08b8a;--rule:#ffffff29;--serif:"Cormorant Garamond",Baskerville,Georgia,serif;--mono:"DM Mono",ui-monospace,monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font:1rem/1.55 system-ui,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:5px}.wrap{width:min(100% - 96px,1360px);margin-inline:auto}.label{font: .76rem/1.45 var(--mono);letter-spacing:.16em;text-transform:uppercase}.skip{position:absolute;top:1rem;left:1rem;background:var(--paper);color:var(--ink);padding:.6rem;transform:translateY(-200%);z-index:5}.skip:focus{transform:none}
@@ -97,7 +97,7 @@ footer small{font-size:inherit}
 
 :root{--serif:"Newsreader",Georgia,serif;--mono:"Manrope",sans-serif;--paper:#fff;--muted:#fff;--rule:#ffffff36}
 body{background:#210d18;color:#fff;font-family:Manrope,sans-serif;font-weight:300}
-.journey{position:relative;isolation:isolate;overflow:hidden;background:#210d18}
+.journey{position:relative;isolation:isolate;overflow:clip;background:#210d18}
 main,.hero,.menu,.room,footer{background:none}
 .menu .wrap::before,.room .wrap::before{content:none}
 .site,.hero .copy,.hero .label,.hero .tagline,.hero .invite,.hero-foot,.room .description,.notes p,.notes .label,.section-head p,.room .label,.hero h1 span,.wordmark span,footer .wrap{color:#fff}
@@ -123,6 +123,24 @@ footer{position:relative;z-index:1}
 #tasting{max-width:38ch;margin-top:.55rem;font-weight:300}
 @media(max-width:760px){.pour{min-height:410px}}
 @media(prefers-reduced-motion:reduce){main{background:none}}
+
+:root{--serif:"Fraunces",Georgia,serif;--mono:"DM Sans",sans-serif}
+body{font-family:"DM Sans",sans-serif}
+.hero h1{font-size:clamp(5rem,14vw,13rem);line-height:1.06;letter-spacing:-.065em;font-weight:200;margin:.04em 0 .14em}
+.hero .copy>p:first-child{margin:0 0 .8rem;max-width:36ch}
+.hero .tagline,h2,.cocktail-copy h3{font-weight:200;line-height:1.08}
+.hero .label.action{border-radius:999px}
+.cocktail-stack{--pin:clamp(1rem,9vh,6rem);display:grid;gap:clamp(3rem,14vh,9rem);padding-bottom:clamp(1rem,8vh,5rem)}
+.cocktail-card{position:sticky;top:var(--pin);display:grid;grid-template-columns:1fr 1fr;min-height:clamp(340px,58vh,560px);border:1px solid #ffffff30;border-radius:20px;overflow:hidden;background:#21111e;box-shadow:0 12px 35px #0e060c75}
+.cocktail-card:nth-child(2){background:#201727}.cocktail-card:nth-child(3){background:#34201c}.cocktail-card:nth-child(4){background:#351617}.cocktail-card:nth-child(5){background:#2b1c2d}
+.cocktail-art{position:relative;min-height:230px;order:2}
+.cocktail-art canvas{position:absolute;inset:0;width:100%;height:100%}
+.cocktail-copy{padding:clamp(1.4rem,5vw,4.4rem);align-self:center}
+.cocktail-copy h3{font-family:var(--serif);font-size:clamp(2.5rem,5.7vw,5.5rem);letter-spacing:-.06em;margin:.6rem 0 .75rem}
+.cocktail-copy p{margin:0 0 .6rem;max-width:40ch}.cocktail-copy p:last-child{margin-bottom:0}.cocktail-ingredients{font-weight:400}
+.cocktail-profile{display:flex;gap:.65rem;align-items:center}.cocktail-profile .record-icon{flex:none}
+@media(max-width:680px){.hero h1{font-size:clamp(4.3rem,16vw,7rem)}.cocktail-card{grid-template-columns:1fr;min-height:0}.cocktail-art{order:0;min-height:clamp(160px,28svh,230px)}.cocktail-copy{padding-top:0}.cocktail-stack{gap:4rem}}
+@media(max-height:620px),(prefers-reduced-motion:reduce){.cocktail-card{position:relative;top:auto}.cocktail-stack{gap:1.25rem}}
 </style>
 </head>
 <body id="top">
@@ -155,15 +173,52 @@ footer{position:relative;z-index:1}
 </section>
 <section class="menu" id="menu" aria-labelledby="menu-title"><div class="wrap">
 <div class="section-head"><p class="label">Five signature cocktails</p><h2 id="menu-title">A darker <em>pour.</em></h2></div>
-<div class="menu-grid">
-<div class="choices" role="tablist" aria-label="Signature cocktails" aria-orientation="vertical">
-<button class="choice" type="button" id="cherry" role="tab" aria-controls="pour" aria-selected="true"><span class="record-icon" aria-hidden="true"></span><strong>Cherry Static</strong></button>
-<button class="choice" type="button" id="current" role="tab" aria-controls="pour" aria-selected="false" tabindex="-1"><span class="record-icon" aria-hidden="true"></span><strong>Night Current</strong></button>
-<button class="choice" type="button" id="camellia" role="tab" aria-controls="pour" aria-selected="false" tabindex="-1"><span class="record-icon" aria-hidden="true"></span><strong>Camellia Drift</strong></button>
-<button class="choice" type="button" id="road" role="tab" aria-controls="pour" aria-selected="false" tabindex="-1"><span class="record-icon" aria-hidden="true"></span><strong>Red Switchback</strong></button>
-<button class="choice" type="button" id="focus" role="tab" aria-controls="pour" aria-selected="false" tabindex="-1"><span class="record-icon" aria-hidden="true"></span><strong>Soft Focus</strong></button>
-</div>
-<div class="pour" id="pour" role="tabpanel" aria-labelledby="cherry" tabindex="0"><canvas id="glass" aria-hidden="true"></canvas><div class="notes"><p class="label" id="profile">Tart · Spiced</p><h3 id="drink">Cherry Static</h3><p id="ingredients">Rye, sour cherry, black tea</p><p id="tasting">Sour cherry opens bright, then black tea leaves a dry finish over the spice of rye.</p></div></div>
+<div class="cocktail-stack">
+<article class="cocktail-card" id="cherry" aria-labelledby="cherry-title">
+  <div class="cocktail-art"><canvas aria-hidden="true" data-drink="0"></canvas></div>
+  <div class="cocktail-copy">
+    <p class="label cocktail-profile"><span class="record-icon" aria-hidden="true"></span>Tart · Spiced</p>
+    <h3 id="cherry-title">Cherry Static</h3>
+    <p class="cocktail-ingredients">Rye, sour cherry, black tea</p>
+    <p>Sour cherry opens bright, then black tea leaves a dry finish over the spice of rye.</p>
+  </div>
+</article>
+<article class="cocktail-card" id="current" aria-labelledby="current-title">
+  <div class="cocktail-art"><canvas aria-hidden="true" data-drink="1"></canvas></div>
+  <div class="cocktail-copy">
+    <p class="label cocktail-profile"><span class="record-icon" aria-hidden="true"></span>Smoky · Saline</p>
+    <h3 id="current-title">Night Current</h3>
+    <p class="cocktail-ingredients">Mezcal, plum, smoked sea salt</p>
+    <p>Dark plum lends a soft sweetness before mezcal smoke and a final touch of sea salt.</p>
+  </div>
+</article>
+<article class="cocktail-card" id="camellia" aria-labelledby="camellia-title">
+  <div class="cocktail-art"><canvas aria-hidden="true" data-drink="2"></canvas></div>
+  <div class="cocktail-copy">
+    <p class="label cocktail-profile"><span class="record-icon" aria-hidden="true"></span>Floral · Bright</p>
+    <h3 id="camellia-title">Camellia Drift</h3>
+    <p class="cocktail-ingredients">Gin, camellia tea, white peach, lemon</p>
+    <p>White peach softens the gin, while camellia tea and lemon give it a floral, crisp finish.</p>
+  </div>
+</article>
+<article class="cocktail-card" id="road" aria-labelledby="road-title">
+  <div class="cocktail-art"><canvas aria-hidden="true" data-drink="3"></canvas></div>
+  <div class="cocktail-copy">
+    <p class="label cocktail-profile"><span class="record-icon" aria-hidden="true"></span>Bitter · Citrus</p>
+    <h3 id="road-title">Red Switchback</h3>
+    <p class="cocktail-ingredients">Bourbon, blood orange, red bitter aperitivo</p>
+    <p>Blood orange lifts the bourbon, then the red aperitivo leaves a long, bittersweet finish.</p>
+  </div>
+</article>
+<article class="cocktail-card" id="focus" aria-labelledby="focus-title">
+  <div class="cocktail-art"><canvas aria-hidden="true" data-drink="4"></canvas></div>
+  <div class="cocktail-copy">
+    <p class="label cocktail-profile"><span class="record-icon" aria-hidden="true"></span>Alcohol-free · Floral</p>
+    <h3 id="focus-title">Soft Focus</h3>
+    <p class="cocktail-ingredients">Verjus, hibiscus, pink pepper</p>
+    <p>Verjus and hibiscus bring a bright tartness, with a gentle prickle of pink pepper.</p>
+  </div>
+</article>
 </div></div></section>
 <section class="room" id="room" aria-labelledby="room-title"><div class="wrap"><p class="label">The listening room</p><h2 id="room-title">One more <em>side.</em></h2><p class="description">Salt in the air, crimson light and a record that plays all the way through.</p></div></section>
 </main>
@@ -181,11 +236,7 @@ const drinks = [
 ];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const hero = document.querySelector('.hero');
-const tabs = [...document.querySelectorAll('[role=tab]')];
-const panel = document.querySelector('#pour');
-const notes = document.querySelector('.notes');
-const canvases = [...document.querySelectorAll('canvas')];
-let selected = 0;
+const heroCanvas=document.querySelector('#bloom');
 let pointer = [0,0];
 let target = [0,0];
 let frame = 0;
@@ -252,7 +303,7 @@ function heroArt(pen,w,h) {
   bloom(pen,x,y,size*.59,['#e7afa3','#983f5e','#c25d73','#e7c3a7'],6,.44+pointer[1]*.16);
 }
 
-function glassArt(pen,w,h) {
+function glassArt(pen,w,h,selected) {
   const [base,high,shade,edge]=[
     ['#320719','#e45276','#1b0710','#ffbcc4'],
     ['#19132c','#8d72be','#0e0a19','#e1c4fc'],
@@ -261,7 +312,7 @@ function glassArt(pen,w,h) {
     ['#433044','#ef9baf','#25101d','#ffdeed']
   ][selected];
   const shape = drinks[selected][2];
-  const x=w*.54, y=h*.35, size=Math.min(w*.30,h*.42);
+  const x=w*.54, y=h*.47, size=Math.min(w*.30,h*.42);
   const light=pen.createRadialGradient(x,y,0,x,y,size*2);
   light.addColorStop(0,base);
   light.addColorStop(1,'#10090e00');
@@ -330,7 +381,7 @@ function glassArt(pen,w,h) {
 function animate() {
   frame=0;
   pointer=pointer.map((value,i)=>value+(target[i]-value)*.16);
-  paint(canvases[0],heroArt);
+  paint(heroCanvas,heroArt);
   if (pointer.some((value,i)=>Math.abs(target[i]-value)>.008)) schedule();
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(animate);}
@@ -344,35 +395,11 @@ function resetPointer(){target=[0,0];if(reduce.matches)pointer=[0,0];schedule();
 hero.addEventListener('pointerleave',resetPointer);
 reduce.addEventListener('change',resetPointer);
 
-const tastingNotes = ['Sour cherry opens bright, then black tea leaves a dry finish over the spice of rye.', 'Dark plum lends a soft sweetness before mezcal smoke and a final touch of sea salt.', 'White peach softens the gin, while camellia tea and lemon give it a floral, crisp finish.', 'Blood orange lifts the bourbon, then the red aperitivo leaves a long, bittersweet finish.', 'Verjus and hibiscus bring a bright tartness, with a gentle prickle of pink pepper.'];
-function choose(index) {
-  selected=index;
-  tabs.forEach((tab,i)=>{
-    tab.setAttribute('aria-selected',String(i===index));
-    tab.tabIndex=i===index?0:-1;
-  });
-  panel.setAttribute('aria-labelledby',tabs[index].id);
-  document.querySelector('#drink').textContent=tabs[index].querySelector('strong').textContent;
-  document.querySelector('#profile').textContent=drinks[index][0];
-  document.querySelector('#ingredients').textContent=drinks[index][1];
-  document.querySelector('#tasting').textContent=tastingNotes[index];
-  notes.classList.remove('reveal');
-  void notes.offsetWidth;
-  notes.classList.add('reveal');
-  paint(canvases[1],glassArt);
+new ResizeObserver(()=>paint(heroCanvas,heroArt)).observe(heroCanvas);
+for(const canvas of document.querySelectorAll('[data-drink]')){
+  const drinkIndex=Number(canvas.dataset.drink);
+  new ResizeObserver(()=>paint(canvas,(pen,w,h)=>glassArt(pen,w,h,drinkIndex))).observe(canvas);
 }
-tabs.forEach((tab,index)=>{
-  tab.addEventListener('click',()=>choose(index));
-  tab.addEventListener('keydown',event=>{
-    const next={ArrowUp:(index+4)%5,ArrowDown:(index+1)%5,Home:0,End:4}[event.key];
-    if(next===undefined)return;
-    event.preventDefault();
-    choose(next);
-    tabs[next].focus();
-  });
-});
-const drawings=[heroArt,glassArt];
-canvases.forEach((canvas,index)=>new ResizeObserver(()=>paint(canvas,drawings[index])).observe(canvas));
 function setupJourney() {
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
