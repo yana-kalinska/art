@@ -154,6 +154,12 @@ body{font-family:"DM Sans",sans-serif}
 @media(max-width:680px){.cocktail-card{grid-template-columns:1fr;grid-template-rows:minmax(150px,45svh) 1fr}.cocktail-art{min-height:0}.cocktail-copy{align-self:start;padding-block:.5rem 2rem}}
 @media(max-height:620px),(prefers-reduced-motion:reduce){.cocktail-stack{gap:0}}
 .page-route.boat-layer{z-index:4}
+
+.menu{padding:0}
+.cocktail-series{margin-bottom:1.35rem}
+.cocktail-series h2,.cocktail-copy .cocktail-series-title{font:italic 200 clamp(1.55rem,3vw,2.65rem)/1.1 var(--serif);margin:.25rem 0 0;letter-spacing:-.045em}
+.boat-layer .river-waves{opacity:.7}
+@media(max-width:680px){.cocktail-series{margin-bottom:.8rem}.cocktail-art{min-height:0}.cocktail-card{grid-template-rows:minmax(130px,36svh) 1fr}}
 </style>
 </head>
 <body id="top">
@@ -162,11 +168,12 @@ body{font-family:"DM Sans",sans-serif}
 <div class="journey">
 <svg class="page-route" viewBox="0 0 1000 1700" preserveAspectRatio="none" aria-hidden="true">
 <path class="wake" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/>
-<g class="river-waves"><path class="wake" transform="translate(-84 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-66 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-49 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-33 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-17 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(18 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(36 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(54 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(72 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(90 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/></g>
+
 <path id="route" d="M768 0 C578 160 922 277 783 445 S396 622 643 790 S939 986 675 1146 S489 1410 810 1700"/>
 <defs><path id="petal" d="M0 0 C-7-3-9-12-3-15 C1-18 8-13 6-9 C5-5 2-2 0 0Z"/><g id="route-flower" fill="#d65970" stroke="#ffc2b4" stroke-width=".6"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3" fill="#6c182f"/><circle r="1.5" fill="#ffdcb9"/></g></defs>
 </svg>
 <svg class="page-route boat-layer" viewBox="0 0 1000 1700" preserveAspectRatio="none" aria-hidden="true">
+<g class="river-waves"><path class="wake" transform="translate(-84 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-66 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-49 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-33 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-17 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(18 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(36 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(54 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(72 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(90 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/></g>
 <g id="route-boat">
 <path d="M0-47Q-34-12-16 24L0 47 16 24Q34-12 0-47Z" fill="#251016" stroke="#dc9180" stroke-width="1.6"/>
 <path d="M-16-12H16M-18 4H18M-14 20H14" stroke="#ad6a68"/>
@@ -186,13 +193,12 @@ body{font-family:"DM Sans",sans-serif}
 <div class="copy wrap"><p class="label">Cocktail bar &amp; vinyl lounge · Barcelona</p><h1 id="title">Sillage<span>.</span></h1><p class="label invite-label">An invitation after dark</p><p class="tagline">Join us for a drink.</p><p class="invite">Five signature cocktails, vinyl on the turntable, and a seat at the bar.</p><a class="action label" href="#menu">See the cocktail menu</a></div>
 <div class="hero-foot wrap label"><span>A bar concept by Yana Kalinska</span><span>An evening carried by the tide</span></div>
 </section>
-<section class="menu" id="menu" aria-labelledby="menu-title"><div class="wrap">
-<div class="section-head"><p class="label">Five signature cocktails</p><h2 id="menu-title">A darker <em>pour.</em></h2></div>
-</div>
+<section class="menu" id="menu" aria-labelledby="menu-title">
 <div class="cocktail-stack">
 <article class="cocktail-card" id="cherry" aria-labelledby="cherry-title">
   <div class="cocktail-art"><canvas aria-hidden="true" data-drink="0"></canvas></div>
   <div class="cocktail-copy">
+    <div class="cocktail-series"><p class="label">Five signature cocktails</p><h2 id="menu-title">A darker <em>pour.</em></h2></div>
     <p class="label cocktail-profile"><span class="record-icon" aria-hidden="true"></span>Tart · Spiced</p>
     <h3 id="cherry-title">Cherry Static</h3>
     <p class="cocktail-ingredients">Rye, sour cherry, black tea</p>
@@ -202,6 +208,7 @@ body{font-family:"DM Sans",sans-serif}
 <article class="cocktail-card" id="current" aria-labelledby="current-title">
   <div class="cocktail-art"><canvas aria-hidden="true" data-drink="1"></canvas></div>
   <div class="cocktail-copy">
+    <div class="cocktail-series" aria-hidden="true"><p class="label">Five signature cocktails</p><p class="cocktail-series-title">A darker <em>pour.</em></p></div>
     <p class="label cocktail-profile"><span class="record-icon" aria-hidden="true"></span>Smoky · Saline</p>
     <h3 id="current-title">Night Current</h3>
     <p class="cocktail-ingredients">Mezcal, plum, smoked sea salt</p>
@@ -211,6 +218,7 @@ body{font-family:"DM Sans",sans-serif}
 <article class="cocktail-card" id="camellia" aria-labelledby="camellia-title">
   <div class="cocktail-art"><canvas aria-hidden="true" data-drink="2"></canvas></div>
   <div class="cocktail-copy">
+    <div class="cocktail-series" aria-hidden="true"><p class="label">Five signature cocktails</p><p class="cocktail-series-title">A darker <em>pour.</em></p></div>
     <p class="label cocktail-profile"><span class="record-icon" aria-hidden="true"></span>Floral · Bright</p>
     <h3 id="camellia-title">Camellia Drift</h3>
     <p class="cocktail-ingredients">Gin, camellia tea, white peach, lemon</p>
@@ -220,6 +228,7 @@ body{font-family:"DM Sans",sans-serif}
 <article class="cocktail-card" id="road" aria-labelledby="road-title">
   <div class="cocktail-art"><canvas aria-hidden="true" data-drink="3"></canvas></div>
   <div class="cocktail-copy">
+    <div class="cocktail-series" aria-hidden="true"><p class="label">Five signature cocktails</p><p class="cocktail-series-title">A darker <em>pour.</em></p></div>
     <p class="label cocktail-profile"><span class="record-icon" aria-hidden="true"></span>Bitter · Citrus</p>
     <h3 id="road-title">Red Switchback</h3>
     <p class="cocktail-ingredients">Bourbon, blood orange, red bitter aperitivo</p>
@@ -229,6 +238,7 @@ body{font-family:"DM Sans",sans-serif}
 <article class="cocktail-card" id="focus" aria-labelledby="focus-title">
   <div class="cocktail-art"><canvas aria-hidden="true" data-drink="4"></canvas></div>
   <div class="cocktail-copy">
+    <div class="cocktail-series" aria-hidden="true"><p class="label">Five signature cocktails</p><p class="cocktail-series-title">A darker <em>pour.</em></p></div>
     <p class="label cocktail-profile"><span class="record-icon" aria-hidden="true"></span>Alcohol-free · Floral</p>
     <h3 id="focus-title">Soft Focus</h3>
     <p class="cocktail-ingredients">Verjus, hibiscus, pink pepper</p>
@@ -302,7 +312,7 @@ function bloom(pen,x,y,size,palette,count,turn) {
 
 function heroArt(pen,w,h) {
   const mobile = w <= 760;
-  const x = w*(mobile ? .48 : .63) + pointer[0]*28;
+  const x = w*(mobile ? .39 : .53) + pointer[0]*28;
   const y = h*(mobile ? .33 : .48) + pointer[1]*22;
   const size=Math.min(w*(mobile ? .48 : .36),h*.58,420);
   const light=pen.createRadialGradient(x,y,0,x,y,size*1.15);
