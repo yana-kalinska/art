@@ -153,6 +153,7 @@ body{font-family:"DM Sans",sans-serif}
 .cocktail-copy{padding-inline:clamp(1.2rem,8vw,9rem)}
 @media(max-width:680px){.cocktail-card{grid-template-columns:1fr;grid-template-rows:minmax(150px,45svh) 1fr}.cocktail-art{min-height:0}.cocktail-copy{align-self:start;padding-block:.5rem 2rem}}
 @media(max-height:620px),(prefers-reduced-motion:reduce){.cocktail-stack{gap:0}}
+.page-route.boat-layer{z-index:4}
 </style>
 </head>
 <body id="top">
@@ -164,6 +165,8 @@ body{font-family:"DM Sans",sans-serif}
 <g class="river-waves"><path class="wake" transform="translate(-84 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-66 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-49 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-33 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-17 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(18 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(36 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(54 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(72 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(90 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/></g>
 <path id="route" d="M768 0 C578 160 922 277 783 445 S396 622 643 790 S939 986 675 1146 S489 1410 810 1700"/>
 <defs><path id="petal" d="M0 0 C-7-3-9-12-3-15 C1-18 8-13 6-9 C5-5 2-2 0 0Z"/><g id="route-flower" fill="#d65970" stroke="#ffc2b4" stroke-width=".6"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3" fill="#6c182f"/><circle r="1.5" fill="#ffdcb9"/></g></defs>
+</svg>
+<svg class="page-route boat-layer" viewBox="0 0 1000 1700" preserveAspectRatio="none" aria-hidden="true">
 <g id="route-boat">
 <path d="M0-47Q-34-12-16 24L0 47 16 24Q34-12 0-47Z" fill="#251016" stroke="#dc9180" stroke-width="1.6"/>
 <path d="M-16-12H16M-18 4H18M-14 20H14" stroke="#ad6a68"/>
@@ -299,7 +302,7 @@ function bloom(pen,x,y,size,palette,count,turn) {
 
 function heroArt(pen,w,h) {
   const mobile = w <= 760;
-  const x = w*(mobile ? .61 : .74) + pointer[0]*28;
+  const x = w*(mobile ? .48 : .63) + pointer[0]*28;
   const y = h*(mobile ? .33 : .48) + pointer[1]*22;
   const size=Math.min(w*(mobile ? .48 : .36),h*.58,420);
   const light=pen.createRadialGradient(x,y,0,x,y,size*1.15);
@@ -337,6 +340,8 @@ function glassArt(pen,w,h,selected) {
   const artInset=12;
   bloom(pen,w-upperBloom-artInset,upperBloom+artInset,upperBloom,[high,edge,base],5,.6);
   bloom(pen,lowerBloom+artInset,h-lowerBloom-artInset,lowerBloom,[base,edge],5,.1);
+  bloom(pen,w-upperBloom*2.05-artInset,upperBloom*.76+artInset,upperBloom*.60,[edge,high,base],6,.1);
+  bloom(pen,lowerBloom*2.12+artInset,h-lowerBloom*.66-artInset,lowerBloom*.60,[high,edge],5,.8);
   pen.save();
   pen.translate(x,y-4);
   const scale=Math.min(size/110,1.27);
@@ -428,30 +433,45 @@ function setupJourney() {
       strokeDashoffset:0,ease:'none',
       scrollTrigger:{trigger:'.journey',start:'top top',end:'bottom bottom',scrub:.75}
     });
-    gsap.to(boatJourney,{
-      progress:1,ease:'none',onUpdate:positionBoat,
-      scrollTrigger:{trigger:'.journey',start:'top top',end:'bottom bottom',scrub:.45}
-    });
-    return () => {boatJourney.progress=0;positionBoat();};
   });
 }
-const boatJourney={progress:0};
+const route=document.querySelector('#route');
+const boat=document.querySelector('#route-boat');
 function positionBoat(){
-  const route=document.querySelector('#route');
-  const boat=document.querySelector('#route-boat');
-  const distance=route.getTotalLength()*(.055+boatJourney.progress*.90);
+  const svg=route.ownerSVGElement;
+  const bounds=svg.getBoundingClientRect();
+  const scaleX=bounds.width/1000;
+  const scaleY=bounds.height/1700;
+  if (!scaleX || !scaleY) return;
+  const length=route.getTotalLength();
+  const targetY=reduce.matches ? 140 : Math.max(55,Math.min(1645,(innerHeight*.42-bounds.top)/scaleY));
+  let low=0, high=length;
+  for(let step=0;step<15;step++){
+    const mid=(low+high)/2;
+    if(route.getPointAtLength(mid).y<targetY) low=mid;
+    else high=mid;
+  }
+  const distance=(low+high)/2;
   const current=route.getPointAtLength(distance);
   const next=route.getPointAtLength(distance+1);
-  const svg=route.ownerSVGElement;
-  const scaleX=svg.clientWidth/1000;
-  const scaleY=svg.clientHeight/1700;
-  if (!scaleX || !scaleY) return;
   const angle=Math.atan2((next.y-current.y)*scaleY,(next.x-current.x)*scaleX)*180/Math.PI+90;
-  const size=Math.min(1.22,Math.max(.66,svg.clientWidth/1050))*1.15;
+  const size=Math.min(1.57,Math.max(.88,bounds.width/770));
   boat.classList.toggle('on-hero',current.y*scaleY < hero.offsetHeight);
   boat.setAttribute('transform','translate('+current.x+' '+current.y+') scale('+size/scaleX+' '+size/scaleY+') rotate('+angle+')');
 }
-window.addEventListener('DOMContentLoaded',()=>{positionBoat();new ResizeObserver(positionBoat).observe(document.querySelector('.journey'));setupJourney();});
+let boatFrame=0;
+function scheduleBoat(){
+  if(boatFrame) return;
+  boatFrame=requestAnimationFrame(()=>{boatFrame=0;positionBoat();});
+}
+window.addEventListener('scroll',scheduleBoat,{passive:true});
+window.addEventListener('resize',scheduleBoat);
+reduce.addEventListener('change',scheduleBoat);
+window.addEventListener('DOMContentLoaded',()=>{
+  positionBoat();
+  new ResizeObserver(scheduleBoat).observe(document.querySelector('.journey'));
+  setupJourney();
+});
 </script>
 </body>
 </html>
