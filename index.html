@@ -326,13 +326,17 @@ function glassArt(pen,w,h,selected) {
   ][selected];
   const shape = drinks[selected][2];
   const x=w*.54, y=h*.47, size=Math.min(w*.30,h*.42);
-  const light=pen.createRadialGradient(x,y,0,x,y,size*2);
+  const glowRadius=Math.min(size*2,x,w-x,y,h-y);
+  const light=pen.createRadialGradient(x,y,0,x,y,glowRadius);
   light.addColorStop(0,base);
   light.addColorStop(1,'#10090e00');
   pen.fillStyle=light;
   pen.fillRect(0,0,w,h);
-  bloom(pen,w*.94,h*.15,size*.43,[high,edge,base],5,.6);
-  bloom(pen,w*.075,h*.84,size*.34,[base,edge],5,.1);
+  const upperBloom=size*.43;
+  const lowerBloom=size*.34;
+  const artInset=12;
+  bloom(pen,w-upperBloom-artInset,upperBloom+artInset,upperBloom,[high,edge,base],5,.6);
+  bloom(pen,lowerBloom+artInset,h-lowerBloom-artInset,lowerBloom,[base,edge],5,.1);
   pen.save();
   pen.translate(x,y-4);
   const scale=Math.min(size/110,1.27);
@@ -443,7 +447,7 @@ function positionBoat(){
   const scaleY=svg.clientHeight/1700;
   if (!scaleX || !scaleY) return;
   const angle=Math.atan2((next.y-current.y)*scaleY,(next.x-current.x)*scaleX)*180/Math.PI+90;
-  const size=Math.min(1.22,Math.max(.66,svg.clientWidth/1050));
+  const size=Math.min(1.22,Math.max(.66,svg.clientWidth/1050))*1.15;
   boat.classList.toggle('on-hero',current.y*scaleY < hero.offsetHeight);
   boat.setAttribute('transform','translate('+current.x+' '+current.y+') scale('+size/scaleX+' '+size/scaleY+') rotate('+angle+')');
 }
