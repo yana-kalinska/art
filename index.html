@@ -141,6 +141,18 @@ body{font-family:"DM Sans",sans-serif}
 .cocktail-profile{display:flex;gap:.65rem;align-items:center}.cocktail-profile .record-icon{flex:none}
 @media(max-width:680px){.hero h1{font-size:clamp(4.3rem,16vw,7rem)}.cocktail-card{grid-template-columns:1fr;min-height:0}.cocktail-art{order:0;min-height:clamp(160px,28svh,230px)}.cocktail-copy{padding-top:0}.cocktail-stack{gap:4rem}}
 @media(max-height:620px),(prefers-reduced-motion:reduce){.cocktail-card{position:relative;top:auto}.cocktail-stack{gap:1.25rem}}
+
+.cocktail-stack{--pin:0px;gap:0;padding-bottom:0}
+.cocktail-card{min-height:100vh;min-height:100svh;border:0;border-radius:0;box-shadow:none;grid-template-columns:1fr 1fr;background:#751638;color:#fff}
+.cocktail-card:nth-child(2){background:#252058;color:#fff}
+.cocktail-card:nth-child(3){background:#e7ad79;color:#24131a}
+.cocktail-card:nth-child(4){background:#932d1e;color:#fff}
+.cocktail-card:nth-child(5){background:#dcb6d8;color:#24131a}
+.cocktail-profile .record-icon{border-color:currentColor;background:repeating-radial-gradient(circle,currentColor 0 1px,transparent 1px 3px)}
+.cocktail-profile .record-icon::after{background:currentColor}
+.cocktail-copy{padding-inline:clamp(1.2rem,8vw,9rem)}
+@media(max-width:680px){.cocktail-card{grid-template-columns:1fr;grid-template-rows:minmax(150px,45svh) 1fr}.cocktail-art{min-height:0}.cocktail-copy{align-self:start;padding-block:.5rem 2rem}}
+@media(max-height:620px),(prefers-reduced-motion:reduce){.cocktail-stack{gap:0}}
 </style>
 </head>
 <body id="top">
@@ -173,6 +185,7 @@ body{font-family:"DM Sans",sans-serif}
 </section>
 <section class="menu" id="menu" aria-labelledby="menu-title"><div class="wrap">
 <div class="section-head"><p class="label">Five signature cocktails</p><h2 id="menu-title">A darker <em>pour.</em></h2></div>
+</div>
 <div class="cocktail-stack">
 <article class="cocktail-card" id="cherry" aria-labelledby="cherry-title">
   <div class="cocktail-art"><canvas aria-hidden="true" data-drink="0"></canvas></div>
@@ -219,7 +232,7 @@ body{font-family:"DM Sans",sans-serif}
     <p>Verjus and hibiscus bring a bright tartness, with a gentle prickle of pink pepper.</p>
   </div>
 </article>
-</div></div></section>
+</div></section>
 <section class="room" id="room" aria-labelledby="room-title"><div class="wrap"><p class="label">The listening room</p><h2 id="room-title">One more <em>side.</em></h2><p class="description">Salt in the air, crimson light and a record that plays all the way through.</p></div></section>
 </main>
 <footer><div class="wrap label"><small>Fictional bar concept · Yana Kalinska</small><a href="#top">Back to top</a></div></footer>
@@ -425,11 +438,16 @@ function positionBoat(){
   const distance=route.getTotalLength()*(.055+boatJourney.progress*.90);
   const current=route.getPointAtLength(distance);
   const next=route.getPointAtLength(distance+1);
-  const angle=Math.atan2(next.y-current.y,next.x-current.x)*180/Math.PI+90;
-  boat.classList.toggle('on-hero',current.y/1700 < hero.offsetHeight/document.querySelector('.journey').offsetHeight);
-  boat.setAttribute('transform','translate('+current.x+' '+current.y+') rotate('+angle+') scale(1.22)');
+  const svg=route.ownerSVGElement;
+  const scaleX=svg.clientWidth/1000;
+  const scaleY=svg.clientHeight/1700;
+  if (!scaleX || !scaleY) return;
+  const angle=Math.atan2((next.y-current.y)*scaleY,(next.x-current.x)*scaleX)*180/Math.PI+90;
+  const size=Math.min(1.22,Math.max(.66,svg.clientWidth/1050));
+  boat.classList.toggle('on-hero',current.y*scaleY < hero.offsetHeight);
+  boat.setAttribute('transform','translate('+current.x+' '+current.y+') scale('+size/scaleX+' '+size/scaleY+') rotate('+angle+')');
 }
-window.addEventListener('DOMContentLoaded',()=>{positionBoat();setupJourney();});
+window.addEventListener('DOMContentLoaded',()=>{positionBoat();new ResizeObserver(positionBoat).observe(document.querySelector('.journey'));setupJourney();});
 </script>
 </body>
 </html>
