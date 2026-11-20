@@ -8,9 +8,9 @@
 <title>Sillage — Cocktails & Vinyl</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#081518;--paper:#f1ead9;--muted:#adbeb9;--red:#f08b8a;--rule:#ffffff29;--serif:"Bodoni Moda",Baskerville,Georgia,serif;--mono:"DM Mono",ui-monospace,monospace}
+:root{color-scheme:dark;--ink:#081518;--paper:#f1ead9;--muted:#adbeb9;--red:#f08b8a;--rule:#ffffff29;--serif:"Cormorant Garamond",Baskerville,Georgia,serif;--mono:"DM Mono",ui-monospace,monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font:1rem/1.55 system-ui,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:5px}.wrap{width:min(100% - 96px,1360px);margin-inline:auto}.label{font: .76rem/1.45 var(--mono);letter-spacing:.16em;text-transform:uppercase}.skip{position:absolute;top:1rem;left:1rem;background:var(--paper);color:var(--ink);padding:.6rem;transform:translateY(-200%);z-index:5}.skip:focus{transform:none}
 header.site{position:absolute;inset:0 0 auto;z-index:2}.bar{display:flex;align-items:center;justify-content:space-between;min-height:76px;border-bottom:1px solid var(--rule);gap:1rem}.wordmark{font:italic 1.75rem/1 var(--serif)}.wordmark span{color:var(--red)}nav{display:flex;gap:clamp(1rem,4vw,3.5rem)}nav a:hover,footer a:hover{color:var(--red)}
 .hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(790px,100svh);display:grid;align-items:center;background:radial-gradient(ellipse at 74% 50%,#3b131e 0%,#18131c 36%,#081518 69%)}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.hero .copy{padding-block:125px 108px}.hero .label{color:#f5b1af}.hero h1{font:400 clamp(6rem,16vw,15rem)/.76 var(--serif);letter-spacing:-.09em;margin:.09em 0 .19em -.05em}.hero h1 span{color:var(--red)}.tagline{font:italic clamp(1.45rem,3vw,2.65rem)/1.1 var(--serif);margin:0 0 1.7rem}.action{display:inline-flex;align-items:center;padding:.8rem 1.2rem;border:1px solid #f78388a0;border-radius:99px;transition:background .25s,color .25s}.action:hover{background:var(--paper);color:var(--ink)}.hero-foot{position:absolute;inset:auto 0 21px;color:var(--muted);display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--rule);padding-top:.75rem}
@@ -45,13 +45,34 @@ main{position:relative;isolation:isolate}
 .page-route{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .page-route path{fill:none;stroke:#f2b5b0a0;stroke-width:1.3;vector-effect:non-scaling-stroke}
 .page-route .wake{stroke:#b4d6ce59;stroke-dasharray:2 7}
-.scroll-progress{position:fixed;top:28svh;right:clamp(6px,1.4vw,22px);width:2px;height:44svh;background:#f2e8dc4a;z-index:3;pointer-events:none}
-.scroll-progress i{display:block;height:100%;background:#ffd1c3;transform:scaleY(0);transform-origin:top}
 .hero h1{font-style:italic;font-weight:400;letter-spacing:-.09em}
 h2,.choice strong,.notes h3{font-weight:400}.hero-glass{position:absolute;right:9%;bottom:12%;width:clamp(78px,13vw,175px);color:#f6dfcc;pointer-events:none;filter:drop-shadow(0 0 15px #d24c6d)}
 .pour{background:#10090e}
 .notes{background:linear-gradient(transparent,#10080e 67%)}
 @media(max-width:760px){.hero-glass{right:8%;bottom:40%;width:clamp(72px,17vw,120px)}}
+body{--water:#f6f0eb;--light:#ffc7bc}
+.hero{background:linear-gradient(90deg,#f6f0eb 6%,#f6f0ebde 39%,#f6f0eb14 80%);color:#27111a}
+.site{color:#27111a}.bar{border-color:#50213444}
+.hero .label,.hero .tagline,.hero .invite,.hero-foot{color:#502134}
+.hero h1 span{color:#8a2044}
+.hero h1,h2,.notes h3,.choice strong{font-weight:300;font-style:italic}
+.hero h1{letter-spacing:-.07em}
+.hero-glass{color:#681433;filter:none}
+.hero .label.action,.choice{background:linear-gradient(135deg,#ffffff68,#ffffff16);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);border:1px solid #ffffff82}
+.hero .label.action{color:#351222;border-color:#78375464;box-shadow:inset 0 1px #fff8}
+.hero .label.action:hover{background:#fff9}
+.menu{background:linear-gradient(180deg,#64162beb,#4b0c24dc)}
+.room{background:linear-gradient(180deg,#170a1566,#0d090fdf)}
+.choices{gap:.5rem}.choice{border-radius:10px;padding-inline:.7rem;min-height:55px}
+.choice:last-child{border-bottom:1px solid #ffffff82}
+.choice[aria-selected=true]{background:linear-gradient(125deg,#fff6,#ffffff12);border-color:#ffe0cd}
+.page-route{z-index:0;opacity:.78}
+.page-route path{stroke:#773d58aa}.page-route .wake{stroke:#cf718894}
+.hero,.menu,.room{background-clip:padding-box}
+.hero,.menu,.room{position:relative}.hero .copy,.menu .wrap,.room .wrap{z-index:1;position:relative}
+.page-route{z-index:2;opacity:.76}.page-route>path{opacity:.53}
+.page-route #route-boat path{stroke:#e7ae98;opacity:1}
+.hero .copy,.menu .wrap,.room .wrap{z-index:3}
 </style>
 </head>
 <body id="top">
@@ -60,9 +81,16 @@ h2,.choice strong,.notes h3{font-weight:400}.hero-glass{position:absolute;right:
 <main>
 <svg class="page-route" viewBox="0 0 1000 1700" preserveAspectRatio="none" aria-hidden="true">
 <path class="wake" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/>
+<g class="river-waves"><path class="wake" transform="translate(-84 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-66 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-49 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-33 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(-17 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(18 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(36 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(54 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(72 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/><path class="wake" transform="translate(90 0)" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/></g>
 <path id="route" d="M768 0 C578 160 922 277 783 445 S396 622 643 790 S939 986 675 1146 S489 1410 810 1700"/>
+<defs><path id="petal" d="M0 0 Q-8-14 0-13 Q8-14 0 0"/><g id="route-flower" fill="#ce5671" stroke="#ffd0c4" stroke-width=".5"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="2" fill="#ffe0ce"/></g></defs>
+<g id="route-boat">
+<path d="M0-47Q-34-12-16 24L0 47 16 24Q34-12 0-47Z" fill="#251016" stroke="#dc9180" stroke-width="1.6"/>
+<path d="M-16-12H16M-18 4H18M-14 20H14" stroke="#ad6a68"/>
+<use href="#route-flower" transform="translate(0,-20) scale(.8)"/><use href="#route-flower" transform="translate(-7,0) scale(.72)"/><use href="#route-flower" transform="translate(8,9) scale(.72)"/><use href="#route-flower" transform="translate(0,25) scale(.55)"/>
+</g>
 </svg>
-<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
 <section class="hero" aria-labelledby="title">
 <canvas id="bloom" aria-hidden="true"></canvas>
 <svg class="hero-glass" viewBox="0 0 150 200" aria-hidden="true">
@@ -86,7 +114,7 @@ h2,.choice strong,.notes h3{font-weight:400}.hero-glass{position:absolute;right:
 </div>
 <div class="pour" id="pour" role="tabpanel" aria-labelledby="cherry" tabindex="0"><canvas id="glass" aria-hidden="true"></canvas><div class="notes"><p class="label" id="profile">Tart · Spiced</p><h3 id="drink">Cherry Static</h3><p id="ingredients">Rye, sour cherry, black tea</p></div></div>
 </div></div></section>
-<section class="room" id="room" aria-labelledby="room-title"><canvas id="vinyl" aria-hidden="true"></canvas><div class="wrap"><p class="label">The listening room</p><h2 id="room-title">One more <em>side.</em></h2><p class="description">Salt in the air, crimson light and a record that plays all the way through.</p></div></section>
+<section class="room" id="room" aria-labelledby="room-title"><div class="wrap"><p class="label">The listening room</p><h2 id="room-title">One more <em>side.</em></h2><p class="description">Salt in the air, crimson light and a record that plays all the way through.</p></div></section>
 </main>
 <footer><div class="wrap label"><span>Yana Kalinska · Fictional bar concept</span><a href="#top">Back to top</a></div></footer>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -109,7 +137,7 @@ let selected = 0;
 let pointer = [0,0];
 let target = [0,0];
 let frame = 0;
-const drift = { progress: 0 };
+
 
 function paint(canvas, draw) {
   const {width, height} = canvas.getBoundingClientRect();
@@ -182,15 +210,22 @@ function heroArt(pen,w,h) {
 }
 
 function glassArt(pen,w,h) {
+  const [base,high,shade,edge]=[
+    ['#320719','#e45276','#1b0710','#ffbcc4'],
+    ['#19132c','#8d72be','#0e0a19','#e1c4fc'],
+    ['#703129','#ffc990','#2c1221','#ffe4bf'],
+    ['#37151b','#f57342','#1a090a','#ffc69d'],
+    ['#433044','#ef9baf','#25101d','#ffdeed']
+  ][selected];
   const shape = drinks[selected][2];
   const x=w*.54, y=h*.35, size=Math.min(w*.30,h*.42);
   const light=pen.createRadialGradient(x,y,0,x,y,size*2);
-  light.addColorStop(0,'#680f2b');
+  light.addColorStop(0,base);
   light.addColorStop(1,'#10090e00');
   pen.fillStyle=light;
   pen.fillRect(0,0,w,h);
-  bloom(pen,w*.94,h*.15,size*.43,['#96404f','#eaa1a0','#67132a'],5,.6);
-  bloom(pen,w*.075,h*.84,size*.34,['#7c2b41','#c87579'],5,.1);
+  bloom(pen,w*.94,h*.15,size*.43,[high,edge,base],5,.6);
+  bloom(pen,w*.075,h*.84,size*.34,[base,edge],5,.1);
   pen.save();
   pen.translate(x,y-4);
   const scale=Math.min(size/110,1.27);
@@ -208,9 +243,9 @@ function glassArt(pen,w,h) {
   pen.save();
   pen.clip(bowl);
   const liquid=pen.createLinearGradient(-rim,0,rim,32);
-  liquid.addColorStop(0,'#210610');
-  liquid.addColorStop(.45,'#9e193d');
-  liquid.addColorStop(1,'#300610');
+  liquid.addColorStop(0,shade);
+  liquid.addColorStop(.45,high);
+  liquid.addColorStop(1,base);
   pen.fillStyle=liquid;
   pen.fillRect(-rim,level+14,rim*2,180);
   pen.strokeStyle='#f4c7bb80';
@@ -226,8 +261,14 @@ function glassArt(pen,w,h) {
     pen.stroke();
   }
   pen.strokeStyle='#fff3dfaa';
-  const ice=new Path2D('M-28 -18 L-14 -39 L17 -36 L31 -15 L17 9 L-13 7 Z M-28 -18 L4 -13 L31 -15 M4 -13 L17 9 M4 -13 L17 -36');
-  pen.stroke(ice);
+  const details=[
+    'M-25-17l10-17 24 3 13 20-11 17-23-2Z M-25-17l24 3 23 3 M-1-14l12 20',
+    'M-31-6l9-27 28-2 14 23-8 34-31 1Z M-31-6l22 6 29-12 M-9 0l-10 23',
+    'M-32-19Q0-3 30-21 M-30-14Q0 2 28-17 M-19-10L2-26l15 13',
+    'M-30-26Q4-54 28-27Q6-2-30-26Z M-30-26L23-27 M2-39v23',
+    'M-32-22q12-22 25 0t24 0t19 0 M-30-16q12-18 24 0t23 0t18 0'
+  ];
+  pen.stroke(new Path2D(details[selected]));
   for(let i=0;i<13;i++){
     pen.beginPath();
     pen.arc(Math.sin(i*4.9)*rim*.69,level+23+i*6,1+i%3*.46,0,Math.PI*2);
@@ -240,57 +281,6 @@ function glassArt(pen,w,h) {
   pen.beginPath();
   pen.ellipse(0,level,rim,10,0,0,Math.PI*2);
   pen.stroke();
-  pen.restore();
-}
-
-function riverArt(pen,w,h) {
-  const mobile = w < 760;
-  const x = w*(mobile ? .78 : .72) + drift.progress*w*.10;
-  const y = h*(.43 + drift.progress*.13);
-  const size = Math.min(w*(mobile ? .23 : .15),h*.32);
-  for (let i=0;i<37;i++) {
-    const offset = i*(mobile ? 8 : 15);
-    pen.strokeStyle = i%5===0 ? '#9dc5bc75' : '#5d8c8960';
-    pen.lineWidth = i%5===0 ? .95 : .54;
-    pen.beginPath();
-    pen.moveTo(w*.55+offset,-20);
-    pen.bezierCurveTo(w*.91+offset,h*.26,w*.32+offset,h*.55,w*.68+offset,h+20);
-    pen.stroke();
-  }
-  pen.save();
-  pen.translate(x,y);
-  pen.rotate(-.49 + drift.progress*.24);
-  pen.scale(size/118,size/118);
-  for(let i=1;i<=9;i++){
-    pen.strokeStyle = i%3===0 ? '#a3bbab85' : '#678d8850';
-    pen.beginPath();
-    pen.ellipse(0,31,22+i*8,51+i*10,0,.29,Math.PI-.29);
-    pen.stroke();
-  }
-  const hull = new Path2D('M0 -113 Q-76 -42 -38 48 Q-24 78 0 107 Q24 78 38 48 Q76 -42 0 -113 Z');
-  pen.fillStyle='#28171e';
-  pen.fill(hull);
-  pen.strokeStyle='#caa596';
-  pen.lineWidth=1.6;
-  pen.stroke(hull);
-  pen.save();
-  pen.clip(hull);
-  for(let i=0;i<15;i++){
-    pen.strokeStyle=i%3===0?'#b6807d99':'#65454a';
-    pen.beginPath();
-    pen.moveTo(-65,-85+i*12);
-    pen.lineTo(65,-85+i*12);
-    pen.stroke();
-  }
-  const flowers = [[-11,-58,22],[14,-37,26],[-20,-16,27],[20,8,25],[-14,26,27],[8,48,22],[0,67,16]];
-  flowers.forEach(([fx,fy,r],i)=>{
-    pen.fillStyle='#702e45';
-    pen.beginPath();
-    pen.arc(fx,fy,r*.58,0,Math.PI*2);
-    pen.fill();
-    bloom(pen,fx,fy,r,['#e78a8a','#a13c57','#f1ae9a'],5,i*.49);
-  });
-  pen.restore();
   pen.restore();
 }
 
@@ -336,7 +326,7 @@ tabs.forEach((tab,index)=>{
     tabs[next].focus();
   });
 });
-const drawings=[heroArt,glassArt,riverArt];
+const drawings=[heroArt,glassArt];
 canvases.forEach((canvas,index)=>new ResizeObserver(()=>paint(canvas,drawings[index])).observe(canvas));
 function setupJourney() {
   if (!window.gsap || !window.ScrollTrigger) return;
@@ -349,36 +339,27 @@ function setupJourney() {
       strokeDashoffset:0,ease:'none',
       scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:.75}
     });
-    gsap.to('.scroll-progress i',{scaleY:1,ease:'none',scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:true}});
-    const palette = gsap.timeline({
-      defaults:{ease:'none'},
-      scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:.8}
+    gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:.65}})
+      .to('body',{'--water':'#740f2e',duration:1})
+      .to('body',{'--water':'#100b11',duration:1});
+    gsap.to(boatJourney,{
+      progress:1,ease:'none',onUpdate:positionBoat,
+      scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:.45}
     });
-    palette.to('body',{'--water':'#172e50','--light':'#b7d3ff',duration:1},0)
-      .to('body',{'--water':'#46152c','--light':'#ffc1b8',duration:1},1);
-    gsap.to(drift,{
-      progress:1,ease:'none',
-      onUpdate:()=>paint(canvases[2],riverArt),
-      scrollTrigger:{trigger:'.room',start:'top bottom',end:'bottom bottom',scrub:.85}
-    });
-    return () => {drift.progress=0;paint(canvases[2],riverArt);};
+    return () => {boatJourney.progress=0;positionBoat();};
   });
 }
-function registerProgressFallback() {
-  if (window.gsap && window.ScrollTrigger && !reduce.matches) return;
-  const progressBar=document.querySelector('.scroll-progress i');
-  function updateProgress() {
-    const max=document.documentElement.scrollHeight-innerHeight;
-    progressBar.style.transform='scaleY('+(max>0 ? scrollY/max : 1)+')';
-  }
-  window.addEventListener('scroll',updateProgress,{passive:true});
-  window.addEventListener('resize',updateProgress);
-  updateProgress();
+const boatJourney={progress:0};
+function positionBoat(){
+  const route=document.querySelector('#route');
+  const boat=document.querySelector('#route-boat');
+  const distance=route.getTotalLength()*(.12+boatJourney.progress*.80);
+  const current=route.getPointAtLength(distance);
+  const next=route.getPointAtLength(distance+1);
+  const angle=Math.atan2(next.y-current.y,next.x-current.x)*180/Math.PI+90;
+  boat.setAttribute('transform','translate('+current.x+' '+current.y+') rotate('+angle+')');
 }
-window.addEventListener('DOMContentLoaded',()=>{
-  setupJourney();
-  registerProgressFallback();
-});
+window.addEventListener('DOMContentLoaded',()=>{positionBoat();setupJourney();});
 </script>
 </body>
 </html>
