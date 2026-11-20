@@ -8,7 +8,7 @@
 <title>Sillage — Cocktails & Vinyl</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#081518;--paper:#f1ead9;--muted:#adbeb9;--red:#f08b8a;--rule:#ffffff29;--serif:"Bodoni Moda",Baskerville,Georgia,serif;--mono:"DM Mono",ui-monospace,monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font:1rem/1.55 system-ui,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:5px}.wrap{width:min(100% - 96px,1360px);margin-inline:auto}.label{font: .76rem/1.45 var(--mono);letter-spacing:.16em;text-transform:uppercase}.skip{position:absolute;top:1rem;left:1rem;background:var(--paper);color:var(--ink);padding:.6rem;transform:translateY(-200%);z-index:5}.skip:focus{transform:none}
@@ -41,18 +41,36 @@ body{--water:#061c23;--light:#a5ded1}
 .menu{background:radial-gradient(ellipse at 78% 30%,#254e7766,transparent 70%)}
 .room{background:radial-gradient(ellipse at 80% 55%,#a13b655f,transparent 67%)}
 @media(max-width:760px){.hero .copy{padding-bottom:78px}.hero h1{margin-bottom:.15em}.hero .invite{margin-bottom:1rem}}
+main{position:relative;isolation:isolate}
+.page-route{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.page-route path{fill:none;stroke:#f2b5b0a0;stroke-width:1.3;vector-effect:non-scaling-stroke}
+.page-route .wake{stroke:#b4d6ce59;stroke-dasharray:2 7}
+.scroll-progress{position:fixed;top:28svh;right:clamp(6px,1.4vw,22px);width:2px;height:44svh;background:#f2e8dc4a;z-index:3;pointer-events:none}
+.scroll-progress i{display:block;height:100%;background:#ffd1c3;transform:scaleY(0);transform-origin:top}
+.hero h1{font-style:italic;font-weight:400;letter-spacing:-.09em}
+h2,.choice strong,.notes h3{font-weight:400}.hero-glass{position:absolute;right:9%;bottom:12%;width:clamp(78px,13vw,175px);color:#f6dfcc;pointer-events:none;filter:drop-shadow(0 0 15px #d24c6d)}
+.pour{background:#10090e}
+.notes{background:linear-gradient(transparent,#10080e 67%)}
+@media(max-width:760px){.hero-glass{right:8%;bottom:40%;width:clamp(72px,17vw,120px)}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#menu">Skip to cocktails</a>
 <header class="site"><div class="bar wrap"><a class="wordmark" href="#top" aria-label="Sillage home">S<span>.</span></a><nav class="label" aria-label="Main navigation"><a href="#menu">Cocktails</a><a href="#room">The room</a></nav></div></header>
 <main>
+<svg class="page-route" viewBox="0 0 1000 1700" preserveAspectRatio="none" aria-hidden="true">
+<path class="wake" d="M780 0 C590 160 934 277 795 445 S408 622 655 790 S951 986 687 1146 S501 1410 822 1700"/>
+<path id="route" d="M768 0 C578 160 922 277 783 445 S396 622 643 790 S939 986 675 1146 S489 1410 810 1700"/>
+</svg>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
 <section class="hero" aria-labelledby="title">
 <canvas id="bloom" aria-hidden="true"></canvas>
-<svg class="journey-line" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">
-<path class="wake" d="M1030 -20 C672 122 967 212 698 354 S515 586 703 820"/>
-<path id="route" d="M1015 -20 C657 122 952 212 683 354 S500 586 688 820"/>
-</svg>
+<svg class="hero-glass" viewBox="0 0 150 200" aria-hidden="true">
+<path fill="#640f2e77" d="M24 65 Q75 79 126 65 Q105 119 75 120 Q45 119 24 65Z"/>
+<g fill="none" stroke="currentColor" stroke-width="1.2">
+<ellipse cx="75" cy="50" rx="57" ry="13"/><path d="M18 50 Q37 118 75 121 Q113 118 132 50 M75 121v49 M47 175q28-12 56 0q-28 10-56 0 M25 68q50 18 100 0 M29 62q13 39 38 48 M88 106q22-12 32-38 M66 73l40-51"/>
+<circle cx="90" cy="43" r="8"/><circle cx="99" cy="32" r="6"/>
+</g></svg>
 <div class="copy wrap"><p class="label">Cocktail bar &amp; vinyl lounge · Barcelona</p><h1 id="title">Sillage<span>.</span></h1><p class="label invite-label">An invitation after dark</p><p class="tagline">Join us for a drink.</p><p class="invite">Five signature cocktails, vinyl on the turntable, and a seat at the bar.</p><a class="action label" href="#menu">See the cocktail menu</a></div>
 <div class="hero-foot wrap label"><span>A bar concept by Yana Kalinska</span><span>An evening carried by the tide</span></div>
 </section>
@@ -75,11 +93,11 @@ body{--water:#061c23;--light:#a5ded1}
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script>
 const drinks = [
-  ['Tart · Spiced','Rye, sour cherry, black tea','#ed3d56','M-72 -51 Q-62 21 0 27 Q62 21 72 -51 M0 27 V92 M-37 93 H37',5],
-  ['Smoky · Saline','Mezcal, plum, smoked sea salt','#688fb1','M-52 -65 L-44 86 Q0 102 44 86 L52 -65',4],
-  ['Floral · Bright','Gin, camellia tea, white peach, lemon','#f580a0','M-78 -53 L0 25 L78 -53 M0 25 V92 M-36 93 H36',7],
-  ['Bitter · Citrus','Bourbon, blood orange, red bitter aperitivo','#f45939','M-47 -72 L-38 88 Q0 99 38 88 L47 -72',6],
-  ['Alcohol-free · Floral','Verjus, hibiscus, pink pepper','#c49bca','M-66 -63 C-66 47 66 47 66 -63 M0 20 V91 M-38 92 H38',8]
+  ['Tart · Spiced','Rye, sour cherry, black tea','M-72 -51 Q-62 21 0 27 Q62 21 72 -51 M0 27 V92 M-37 93 H37'],
+  ['Smoky · Saline','Mezcal, plum, smoked sea salt','M-52 -65 L-44 86 Q0 102 44 86 L52 -65'],
+  ['Floral · Bright','Gin, camellia tea, white peach, lemon','M-78 -53 L0 25 L78 -53 M0 25 V92 M-36 93 H36'],
+  ['Bitter · Citrus','Bourbon, blood orange, red bitter aperitivo','M-47 -72 L-38 88 Q0 99 38 88 L47 -72'],
+  ['Alcohol-free · Floral','Verjus, hibiscus, pink pepper','M-66 -63 C-66 47 66 47 66 -63 M0 20 V91 M-38 92 H38']
 ];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const hero = document.querySelector('.hero');
@@ -164,29 +182,61 @@ function heroArt(pen,w,h) {
 }
 
 function glassArt(pen,w,h) {
-  const [, , color, shape, petals] = drinks[selected];
-  const x=w*.58, y=h*.40, size=Math.min(w*.31,h*.41);
-  const light=pen.createRadialGradient(x,y,0,x,y,size*2.3);
-  light.addColorStop(0,color+'78');
-  light.addColorStop(1,'#14141d00');
+  const shape = drinks[selected][2];
+  const x=w*.54, y=h*.35, size=Math.min(w*.30,h*.42);
+  const light=pen.createRadialGradient(x,y,0,x,y,size*2);
+  light.addColorStop(0,'#680f2b');
+  light.addColorStop(1,'#10090e00');
   pen.fillStyle=light;
   pen.fillRect(0,0,w,h);
-  pen.strokeStyle=color+'55';
-  for(let i=0;i<12;i++){
-    pen.beginPath();
-    pen.ellipse(x,y,size*(.8+i*.11),size*(.31+i*.045),-.38,0,Math.PI*2);
-    pen.stroke();
-  }
-  bloom(pen,x,y,size,[color,'#eed1bd',color,'#ef9e9f'],petals,-.36);
+  bloom(pen,w*.94,h*.15,size*.43,['#96404f','#eaa1a0','#67132a'],5,.6);
+  bloom(pen,w*.075,h*.84,size*.34,['#7c2b41','#c87579'],5,.1);
   pen.save();
   pen.translate(x,y-4);
-  const scale=Math.min(size/120,1.16);
+  const scale=Math.min(size/110,1.27);
   pen.scale(scale,scale);
-  pen.strokeStyle='#ffe0cde0';
-  pen.lineWidth=1.35;
-  pen.stroke(new Path2D(shape));
   const rim=[72,52,78,47,66][selected];
   const level=[-51,-65,-53,-72,-63][selected];
+  const bowls=[
+    'Q-62 21 0 27 Q62 21 72 -51',
+    'L-44 86 Q0 102 44 86 L52 -65',
+    'L0 25 L78 -53',
+    'L-38 88 Q0 99 38 88 L47 -72',
+    'C-66 47 66 47 66 -63'
+  ];
+  const bowl=new Path2D('M'+(-rim)+' '+level+' '+bowls[selected]+' Z');
+  pen.save();
+  pen.clip(bowl);
+  const liquid=pen.createLinearGradient(-rim,0,rim,32);
+  liquid.addColorStop(0,'#210610');
+  liquid.addColorStop(.45,'#9e193d');
+  liquid.addColorStop(1,'#300610');
+  pen.fillStyle=liquid;
+  pen.fillRect(-rim,level+14,rim*2,180);
+  pen.strokeStyle='#f4c7bb80';
+  pen.beginPath();
+  pen.ellipse(0,level+15,rim*.93,8,0,0,Math.PI*2);
+  pen.stroke();
+  for(let i=0;i<6;i++){
+    const offset=(i-2.5)*rim*.29;
+    pen.strokeStyle=i%2===0?'#fff0df67':'#f6939c55';
+    pen.beginPath();
+    pen.moveTo(offset,level);
+    pen.quadraticCurveTo(offset*.82,level+62,offset*.57,100);
+    pen.stroke();
+  }
+  pen.strokeStyle='#fff3dfaa';
+  const ice=new Path2D('M-28 -18 L-14 -39 L17 -36 L31 -15 L17 9 L-13 7 Z M-28 -18 L4 -13 L31 -15 M4 -13 L17 9 M4 -13 L17 -36');
+  pen.stroke(ice);
+  for(let i=0;i<13;i++){
+    pen.beginPath();
+    pen.arc(Math.sin(i*4.9)*rim*.69,level+23+i*6,1+i%3*.46,0,Math.PI*2);
+    pen.stroke();
+  }
+  pen.restore();
+  pen.strokeStyle='#fff1e2';
+  pen.lineWidth=1.35;
+  pen.stroke(new Path2D(shape));
   pen.beginPath();
   pen.ellipse(0,level,rim,10,0,0,Math.PI*2);
   pen.stroke();
@@ -297,8 +347,9 @@ function setupJourney() {
     gsap.from('.hero .copy > *', {opacity:0,y:16,duration:.85,stagger:.09,ease:'power2.out',clearProps:'opacity,transform'});
     gsap.fromTo(route,{strokeDasharray:length,strokeDashoffset:length},{
       strokeDashoffset:0,ease:'none',
-      scrollTrigger:{trigger:hero,start:'top top',end:'bottom 25%',scrub:.75}
+      scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:.75}
     });
+    gsap.to('.scroll-progress i',{scaleY:1,ease:'none',scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:true}});
     const palette = gsap.timeline({
       defaults:{ease:'none'},
       scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:.8}
@@ -313,7 +364,21 @@ function setupJourney() {
     return () => {drift.progress=0;paint(canvases[2],riverArt);};
   });
 }
-window.addEventListener('DOMContentLoaded',setupJourney);
+function registerProgressFallback() {
+  if (window.gsap && window.ScrollTrigger && !reduce.matches) return;
+  const progressBar=document.querySelector('.scroll-progress i');
+  function updateProgress() {
+    const max=document.documentElement.scrollHeight-innerHeight;
+    progressBar.style.transform='scaleY('+(max>0 ? scrollY/max : 1)+')';
+  }
+  window.addEventListener('scroll',updateProgress,{passive:true});
+  window.addEventListener('resize',updateProgress);
+  updateProgress();
+}
+window.addEventListener('DOMContentLoaded',()=>{
+  setupJourney();
+  registerProgressFallback();
+});
 </script>
 </body>
 </html>
