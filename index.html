@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100f14">
+<meta name="description" content="Sillage is an imagined Barcelona cocktail and vinyl bar inspired by red petals, ink-blue water and the curves of the coast. A concept by Yana Kalinska.">
+<title>Sillage — Cocktails & Vinyl</title>
+<style>
+:root{color-scheme:dark;--ink:#100f14;--paper:#f3e7d7;--muted:#c0adb0;--red:#ff777f;--rule:#ffffff29;--serif:"Baskerville","Times New Roman",serif;--mono:ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font:1rem/1.55 system-ui,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:5px}.wrap{width:min(100% - 96px,1360px);margin-inline:auto}.label{font: .76rem/1.45 var(--mono);letter-spacing:.16em;text-transform:uppercase}.skip{position:absolute;top:1rem;left:1rem;background:var(--paper);color:var(--ink);padding:.6rem;transform:translateY(-200%);z-index:5}.skip:focus{transform:none}
+header.site{position:absolute;inset:0 0 auto;z-index:2}.bar{display:flex;align-items:center;justify-content:space-between;min-height:76px;border-bottom:1px solid var(--rule);gap:1rem}.wordmark{font:italic 1.75rem/1 var(--serif)}.wordmark span{color:var(--red)}nav{display:flex;gap:clamp(1rem,4vw,3.5rem)}nav a:hover,footer a:hover{color:var(--red)}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(790px,100svh);display:grid;align-items:center;background:radial-gradient(ellipse at 74% 50%,#3b131e 0%,#18131c 36%,#100f14 69%)}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.hero .copy{padding-block:125px 108px}.hero .label{color:#f5b1af}.hero h1{font:400 clamp(6rem,16vw,15rem)/.76 var(--serif);letter-spacing:-.09em;margin:.09em 0 .19em -.05em}.hero h1 span{color:var(--red)}.tagline{font:italic clamp(1.45rem,3vw,2.65rem)/1.1 var(--serif);margin:0 0 1.7rem}.action{display:inline-flex;align-items:center;padding:.8rem 1.2rem;border:1px solid #f78388a0;border-radius:99px;transition:background .25s,color .25s}.action:hover{background:var(--paper);color:var(--ink)}.hero-foot{position:absolute;inset:auto 0 21px;color:var(--muted);display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--rule);padding-top:.75rem}
+.menu{background:#141822;padding:clamp(3.3rem,7vw,6.5rem) 0}.section-head{margin-bottom:1.8rem}.section-head p,.room .label{color:var(--red);margin:0 0 .6rem}h2{font:400 clamp(3.25rem,7vw,6.6rem)/.9 var(--serif);letter-spacing:-.052em;margin:0}h2 em{font-weight:400}.menu-grid{display:grid;grid-template-columns:1.02fr 1fr;border-block:1px solid var(--rule)}.choices{display:flex;flex-direction:column;justify-content:center;padding:1rem 2.8rem 1rem 0}.choice{min-height:62px;display:grid;grid-template-columns:2.6rem 1fr 1rem;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:.45rem .5rem .45rem 0;cursor:pointer;transition:color .2s;gap:.5rem}.choice:last-child{border-bottom:0}.choice strong{font:400 clamp(1.45rem,3vw,2.25rem)/1.1 var(--serif)}.choice .label{color:var(--muted)}.choice:hover,.choice[aria-selected=true]{color:var(--red)}.choice::after{content:"";width:7px;height:7px;border:1px solid currentColor;border-radius:50%;justify-self:end}.choice[aria-selected=true]::after{background:currentColor}.pour{min-height:390px;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;border-left:1px solid var(--rule);background:#211724}.pour canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.notes{width:100%;padding:2.4rem clamp(1.1rem,3.4vw,3.4rem) 1.7rem;background:linear-gradient(transparent,#110f19 65%)}.notes h3{font:400 clamp(2.25rem,5vw,4rem)/.98 var(--serif);margin:.35rem 0 .45rem;letter-spacing:-.04em}.notes p{margin:0;color:#f0d9d5}.notes .label{color:#ffadb2}.notes.reveal{animation:reveal .35s ease-out}@keyframes reveal{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.room{position:relative;overflow:hidden;isolation:isolate;min-height:390px;display:grid;align-items:center;background:#250e17}.room canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.room .wrap{padding-block:4.5rem}.room h2{max-width:9ch}.room .description{max-width:32ch;margin:1.25rem 0 0;color:#f0d9d5}footer{border-top:1px solid var(--rule)}footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:75px;color:var(--muted)}
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}.bar{min-height:65px}.hero{min-height:max(620px,94svh);align-items:end}.hero .copy{padding:0 0 102px}.hero h1{font-size:clamp(5.35rem,20vw,9rem)}.hero-foot{bottom:14px}.hero-foot span:last-child{display:none}.menu-grid{grid-template-columns:1fr}.choices{padding:0}.choice:last-child{border-bottom:1px solid var(--rule)}.pour{border-left:0;min-height:340px}.room{min-height:350px}.room .wrap{padding-block:3.6rem}.room .description{max-width:26ch}footer .label{letter-spacing:.08em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#menu">Skip to cocktails</a>
+<header class="site"><div class="bar wrap"><a class="wordmark" href="#top" aria-label="Sillage home">S<span>.</span></a><nav class="label" aria-label="Main navigation"><a href="#menu">Cocktails</a><a href="#room">The room</a></nav></div></header>
+<main>
+<section class="hero" aria-labelledby="title">
+<canvas id="bloom" aria-hidden="true"></canvas>
+<div class="copy wrap"><p class="label">Cocktails &amp; vinyl · Barcelona</p><h1 id="title">Sillage<span>.</span></h1><p class="tagline">Stay for the last record.</p><a class="action label" href="#menu">Explore the menu</a></div>
+<div class="hero-foot wrap label"><span>A bar concept by Yana Kalinska</span><span>Inspired by petals and tides</span></div>
+</section>
+<section class="menu" id="menu" aria-labelledby="menu-title"><div class="wrap">
+<div class="section-head"><p class="label">Five signature cocktails</p><h2 id="menu-title">A darker <em>pour.</em></h2></div>
+<div class="menu-grid">
+<div class="choices" role="tablist" aria-label="Signature cocktails" aria-orientation="vertical">
+<button class="choice" type="button" id="cherry" role="tab" aria-controls="pour" aria-selected="true"><span class="label" aria-hidden="true">01</span><strong>Cherry Static</strong></button>
+<button class="choice" type="button" id="current" role="tab" aria-controls="pour" aria-selected="false" tabindex="-1"><span class="label" aria-hidden="true">02</span><strong>Night Current</strong></button>
+<button class="choice" type="button" id="camellia" role="tab" aria-controls="pour" aria-selected="false" tabindex="-1"><span class="label" aria-hidden="true">03</span><strong>Camellia Drift</strong></button>
+<button class="choice" type="button" id="road" role="tab" aria-controls="pour" aria-selected="false" tabindex="-1"><span class="label" aria-hidden="true">04</span><strong>Red Switchback</strong></button>
+<button class="choice" type="button" id="focus" role="tab" aria-controls="pour" aria-selected="false" tabindex="-1"><span class="label" aria-hidden="true">05</span><strong>Soft Focus</strong></button>
+</div>
+<div class="pour" id="pour" role="tabpanel" aria-labelledby="cherry" tabindex="0"><canvas id="glass" aria-hidden="true"></canvas><div class="notes"><p class="label" id="profile">Tart · Spiced</p><h3 id="drink">Cherry Static</h3><p id="ingredients">Rye, sour cherry, black tea</p></div></div>
+</div></div></section>
+<section class="room" id="room" aria-labelledby="room-title"><canvas id="vinyl" aria-hidden="true"></canvas><div class="wrap"><p class="label">The listening room</p><h2 id="room-title">One more <em>side.</em></h2><p class="description">Crimson light, a seat at the bar and a record that plays all the way through.</p></div></section>
+</main>
+<footer><div class="wrap label"><span>Yana Kalinska · Fictional bar concept</span><a href="#top">Back to top</a></div></footer>
+<script>
+const drinks = [
+  ['Tart · Spiced','Rye, sour cherry, black tea','#ed3d56','M-72 -51 Q-62 21 0 27 Q62 21 72 -51 M0 27 V92 M-37 93 H37',5],
+  ['Smoky · Saline','Mezcal, plum, smoked sea salt','#688fb1','M-52 -65 L-44 86 Q0 102 44 86 L52 -65',4],
+  ['Floral · Bright','Gin, camellia tea, white peach, lemon','#f580a0','M-78 -53 L0 25 L78 -53 M0 25 V92 M-36 93 H36',7],
+  ['Bitter · Citrus','Bourbon, blood orange, red bitter aperitivo','#f45939','M-47 -72 L-38 88 Q0 99 38 88 L47 -72',6],
+  ['Alcohol-free · Floral','Verjus, hibiscus, pink pepper','#c49bca','M-66 -63 C-66 47 66 47 66 -63 M0 20 V91 M-38 92 H38',8]
+];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const hero = document.querySelector('.hero');
+const tabs = [...document.querySelectorAll('[role=tab]')];
+const panel = document.querySelector('#pour');
+const notes = document.querySelector('.notes');
+const canvases = [...document.querySelectorAll('canvas')];
+let selected = 0;
+let pointer = [0,0];
+let target = [0,0];
+let frame = 0;
+
+function paint(canvas, draw) {
+  const {width, height} = canvas.getBoundingClientRect();
+  if (!width || !height) return;
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  const pixels = [Math.round(width * ratio), Math.round(height * ratio)];
+  if (canvas.width !== pixels[0] || canvas.height !== pixels[1]) {
+    canvas.width = pixels[0];
+    canvas.height = pixels[1];
+  }
+  const pen = canvas.getContext('2d');
+  if (!pen) return;
+  pen.setTransform(ratio,0,0,ratio,0,0);
+  pen.clearRect(0,0,width,height);
+  draw(pen,width,height);
+}
+
+function bloom(pen,x,y,size,palette,count,turn) {
+  pen.save();
+  pen.translate(x,y);
+  pen.rotate(turn);
+  for (let petal=0;petal<count;petal++) {
+    const angle = petal * Math.PI * 2 / count;
+    const length = size * (.84 + .16 * Math.cos(petal * 2.8));
+    pen.save();
+    pen.rotate(angle);
+    for (let thread=0;thread<42;thread++) {
+      const spread = thread / 41 * 2 - 1;
+      const tip = length * (1 - .23 * spread ** 2);
+      pen.strokeStyle = palette[(thread + petal) % palette.length];
+      pen.globalAlpha = .21 + .34 * (1 - Math.abs(spread));
+      pen.lineWidth = thread % 8 === 0 ? 1.15 : .65;
+      pen.beginPath();
+      pen.moveTo(0,0);
+      pen.bezierCurveTo(tip*.21,-tip*.49,tip*.79,tip*(spread*.56-.38),tip,tip*spread*.28);
+      pen.bezierCurveTo(tip*.89,tip*(spread*.49+.24),tip*.33,tip*.15,0,0);
+      pen.stroke();
+    }
+    pen.restore();
+  }
+  pen.restore();
+}
+
+function heroArt(pen,w,h) {
+  const mobile = w <= 760;
+  const x = w*(mobile ? .61 : .74) + pointer[0]*28;
+  const y = h*(mobile ? .33 : .48) + pointer[1]*22;
+  pen.lineWidth=.75;
+  for(let i=0;i<31;i++){
+    const offset=i*11;
+    pen.strokeStyle = i%6===0 ? '#59768777' : '#45586845';
+    pen.beginPath();
+    pen.moveTo(w*.46+offset,h+18);
+    pen.bezierCurveTo(w*.05+offset,h*.54,w*1.03+offset,h*.68,w*.77+offset,-45);
+    pen.stroke();
+  }
+  const size=Math.min(w*(mobile ? .48 : .36),h*.58,420);
+  const light=pen.createRadialGradient(x,y,0,x,y,size*1.15);
+  light.addColorStop(0,'#a628425a');
+  light.addColorStop(1,'#a6284200');
+  pen.fillStyle=light;
+  pen.fillRect(0,0,w,h);
+  pen.strokeStyle='#ca526a7a';
+  pen.beginPath();
+  pen.moveTo(x,y);
+  pen.bezierCurveTo(x-size*.6,y+size*.63,x+size*.65,y+size*.9,x+size*.25,h+15);
+  pen.stroke();
+  bloom(pen,x,y,size,['#ff7285','#a62748','#fb385b','#e15867','#ffd3be','#ab3a53'],7,-.27+pointer[0]*.1);
+  bloom(pen,x,y,size*.59,['#f995a0','#a3284c','#ff476a','#f7adad'],6,.44+pointer[1]*.16);
+}
+
+function glassArt(pen,w,h) {
+  const [, , color, shape, petals] = drinks[selected];
+  const x=w*.58, y=h*.40, size=Math.min(w*.31,h*.41);
+  const light=pen.createRadialGradient(x,y,0,x,y,size*2.3);
+  light.addColorStop(0,color+'78');
+  light.addColorStop(1,'#14141d00');
+  pen.fillStyle=light;
+  pen.fillRect(0,0,w,h);
+  pen.strokeStyle=color+'55';
+  for(let i=0;i<12;i++){
+    pen.beginPath();
+    pen.ellipse(x,y,size*(.8+i*.11),size*(.31+i*.045),-.38,0,Math.PI*2);
+    pen.stroke();
+  }
+  bloom(pen,x,y,size,[color,'#eed1bd',color,'#ef9e9f'],petals,-.36);
+  pen.save();
+  pen.translate(x,y-4);
+  const scale=Math.min(size/120,1.16);
+  pen.scale(scale,scale);
+  pen.strokeStyle='#ffe0cde0';
+  pen.lineWidth=1.35;
+  pen.stroke(new Path2D(shape));
+  const rim=[72,52,78,47,66][selected];
+  const level=[-51,-65,-53,-72,-63][selected];
+  pen.beginPath();
+  pen.ellipse(0,level,rim,10,0,0,Math.PI*2);
+  pen.stroke();
+  pen.restore();
+}
+
+function vinylArt(pen,w,h) {
+  const x=w*(w < 760 ? .94 : .74),y=h*.49,size=Math.min(w*.47,h*.84);
+  const light=pen.createRadialGradient(x,y,2,x,y,size*1.3);
+  light.addColorStop(0,'#e84657');
+  light.addColorStop(.3,'#6a1b31');
+  light.addColorStop(1,'#160e1b00');
+  pen.fillStyle=light;
+  pen.fillRect(0,0,w,h);
+  pen.save();
+  pen.translate(x,y);
+  pen.rotate(-.34);
+  for(let i=0;i<59;i++){
+    const radius=size*(.13+i*.015);
+    pen.strokeStyle=i%7===0?'#efa9a488':'#f05a6650';
+    pen.lineWidth=i%7===0?1.1:.65;
+    pen.beginPath();
+    pen.ellipse(0,0,radius,radius*.64,0,0,Math.PI*2);
+    pen.stroke();
+  }
+  pen.fillStyle='#f4c8af';
+  pen.beginPath();
+  pen.ellipse(0,0,6,4,0,0,Math.PI*2);
+  pen.fill();
+  pen.restore();
+}
+
+function animate() {
+  frame=0;
+  pointer=pointer.map((value,i)=>value+(target[i]-value)*.16);
+  paint(canvases[0],heroArt);
+  if (pointer.some((value,i)=>Math.abs(target[i]-value)>.008)) schedule();
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(animate);}
+hero.addEventListener('pointermove',event=>{
+  if(reduce.matches||event.pointerType==='touch')return;
+  const box=hero.getBoundingClientRect();
+  target=[(event.clientX-box.left)/box.width*2-1,(event.clientY-box.top)/box.height*2-1];
+  schedule();
+});
+function resetPointer(){target=[0,0];if(reduce.matches)pointer=[0,0];schedule();}
+hero.addEventListener('pointerleave',resetPointer);
+reduce.addEventListener('change',resetPointer);
+
+function choose(index) {
+  selected=index;
+  tabs.forEach((tab,i)=>{
+    tab.setAttribute('aria-selected',String(i===index));
+    tab.tabIndex=i===index?0:-1;
+  });
+  panel.setAttribute('aria-labelledby',tabs[index].id);
+  document.querySelector('#drink').textContent=tabs[index].querySelector('strong').textContent;
+  document.querySelector('#profile').textContent=drinks[index][0];
+  document.querySelector('#ingredients').textContent=drinks[index][1];
+  notes.classList.remove('reveal');
+  void notes.offsetWidth;
+  notes.classList.add('reveal');
+  paint(canvases[1],glassArt);
+}
+tabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>choose(index));
+  tab.addEventListener('keydown',event=>{
+    const next={ArrowUp:(index+4)%5,ArrowDown:(index+1)%5,Home:0,End:4}[event.key];
+    if(next===undefined)return;
+    event.preventDefault();
+    choose(next);
+    tabs[next].focus();
+  });
+});
+const drawings=[heroArt,glassArt,vinylArt];
+canvases.forEach((canvas,index)=>new ResizeObserver(()=>paint(canvas,drawings[index])).observe(canvas));
+</script>
+</body>
+</html>
