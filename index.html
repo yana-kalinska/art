@@ -8,9 +8,9 @@
 <title>Sillage — Cocktails & Vinyl</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#081518;--paper:#f1ead9;--muted:#adbeb9;--red:#f08b8a;--rule:#ffffff29;--serif:"Cormorant Garamond",Baskerville,Georgia,serif;--mono:"DM Mono",ui-monospace,monospace}
+:root{color-scheme:dark;--ink:#081518;--paper:#f1ead9;--muted:#adbeb9;--red:#f08b8a;--rule:#ffffff29;--serif:"Bodoni Moda",Baskerville,Georgia,serif;--mono:"DM Mono",ui-monospace,monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font:1rem/1.55 system-ui,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:5px}.wrap{width:min(100% - 96px,1360px);margin-inline:auto}.label{font: .76rem/1.45 var(--mono);letter-spacing:.16em;text-transform:uppercase}.skip{position:absolute;top:1rem;left:1rem;background:var(--paper);color:var(--ink);padding:.6rem;transform:translateY(-200%);z-index:5}.skip:focus{transform:none}
 header.site{position:absolute;inset:0 0 auto;z-index:2}.bar{display:flex;align-items:center;justify-content:space-between;min-height:76px;border-bottom:1px solid var(--rule);gap:1rem}.wordmark{font:italic 1.75rem/1 var(--serif)}.wordmark span{color:var(--red)}nav{display:flex;gap:clamp(1rem,4vw,3.5rem)}nav a:hover,footer a:hover{color:var(--red)}
 .hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(790px,100svh);display:grid;align-items:center;background:radial-gradient(ellipse at 74% 50%,#3b131e 0%,#18131c 36%,#081518 69%)}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.hero .copy{padding-block:125px 108px}.hero .label{color:#f5b1af}.hero h1{font:400 clamp(6rem,16vw,15rem)/.76 var(--serif);letter-spacing:-.09em;margin:.09em 0 .19em -.05em}.hero h1 span{color:var(--red)}.tagline{font:italic clamp(1.45rem,3vw,2.65rem)/1.1 var(--serif);margin:0 0 1.7rem}.action{display:inline-flex;align-items:center;padding:.8rem 1.2rem;border:1px solid #f78388a0;border-radius:99px;transition:background .25s,color .25s}.action:hover{background:var(--paper);color:var(--ink)}.hero-foot{position:absolute;inset:auto 0 21px;color:var(--muted);display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--rule);padding-top:.75rem}
@@ -30,6 +30,17 @@ body{--water:#081518;--light:#91b9aa;background-color:var(--water)}
 .journey-line path{fill:none;stroke:#a0c7bd66;stroke-width:1;vector-effect:non-scaling-stroke}
 .journey-line .wake{stroke:#a0c7bd38;stroke-dasharray:2 6}
 @media(max-width:760px){.hero{min-height:max(620px,94svh)}.hero h1{font-size:clamp(5.35rem,22vw,9rem)}.room{min-height:380px}}
+body{--water:#061c23;--light:#a5ded1}
+.hero{background:radial-gradient(ellipse at 76% 40%,#64243e88,transparent 58%)}
+.hero h1{font-weight:500;letter-spacing:-.075em}
+.hero .label.action{color:var(--ink);border-color:var(--paper);background:var(--paper)}
+.hero .label.action:hover{color:var(--ink);background:var(--light);border-color:var(--light)}
+.hero .invite{max-width:30ch;color:var(--paper);margin:0 0 1.35rem}
+.hero .invite-label{margin:0 0 .65rem;color:var(--light)}
+.hero .tagline{margin-bottom:.55rem}
+.menu{background:radial-gradient(ellipse at 78% 30%,#254e7766,transparent 70%)}
+.room{background:radial-gradient(ellipse at 80% 55%,#a13b655f,transparent 67%)}
+@media(max-width:760px){.hero .copy{padding-bottom:78px}.hero h1{margin-bottom:.15em}.hero .invite{margin-bottom:1rem}}
 </style>
 </head>
 <body id="top">
@@ -42,7 +53,7 @@ body{--water:#081518;--light:#91b9aa;background-color:var(--water)}
 <path class="wake" d="M1030 -20 C672 122 967 212 698 354 S515 586 703 820"/>
 <path id="route" d="M1015 -20 C657 122 952 212 683 354 S500 586 688 820"/>
 </svg>
-<div class="copy wrap"><p class="label">Cocktails &amp; vinyl · Barcelona</p><h1 id="title">Sillage<span>.</span></h1><p class="tagline">Follow the tide after dark.</p><a class="action label" href="#menu">Explore the menu</a></div>
+<div class="copy wrap"><p class="label">Cocktail bar &amp; vinyl lounge · Barcelona</p><h1 id="title">Sillage<span>.</span></h1><p class="label invite-label">An invitation after dark</p><p class="tagline">Join us for a drink.</p><p class="invite">Five signature cocktails, vinyl on the turntable, and a seat at the bar.</p><a class="action label" href="#menu">See the cocktail menu</a></div>
 <div class="hero-foot wrap label"><span>A bar concept by Yana Kalinska</span><span>An evening carried by the tide</span></div>
 </section>
 <section class="menu" id="menu" aria-labelledby="menu-title"><div class="wrap">
@@ -292,8 +303,8 @@ function setupJourney() {
       defaults:{ease:'none'},
       scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:.8}
     });
-    palette.to('body',{'--water':'#102128','--light':'#a6c9bf',duration:1},0)
-      .to('body',{'--water':'#20151f','--light':'#efaaa1',duration:1},1);
+    palette.to('body',{'--water':'#172e50','--light':'#b7d3ff',duration:1},0)
+      .to('body',{'--water':'#46152c','--light':'#ffc1b8',duration:1},1);
     gsap.to(drift,{
       progress:1,ease:'none',
       onUpdate:()=>paint(canvases[2],riverArt),
