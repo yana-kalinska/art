@@ -1,13 +1,20 @@
 # art
 
-A collection of small creative web explorations, one per branch.
+Two landing pages with a shared project index.
 
-| Project | Branch |
-| --- | --- |
-| Sillage, a cocktail and vinyl bar concept | `sillage-cocktail-bar` |
+| Project | Source branch | Page in the assembled site |
+| --- | --- | --- |
+| Sillage · Cocktails & Vinyl | `sillage-cocktail-bar` | `projects/sillage/index.html` |
+| Still & Stem · Floral Boutique | `still-and-stem` | `projects/still-and-stem/index.html` |
 
-Start each new exploration from `main`.
+`main` contains the index and the assembly script. Each landing page is maintained on its own branch.
 
-## Sillage
+## Preview both projects
 
-A fictional Barcelona cocktail and vinyl bar. Open `index.html` in a browser. The page uses plain HTML, CSS, and JavaScript, with no build step or external dependencies.
+From `main`, run `./assemble-site.sh` and open `site-preview/index.html` in a browser. The script reads the committed versions of both project branches. To use remote-tracking refs after fetching, run:
+
+```sh
+./assemble-site.sh ./site-preview origin/sillage-cocktail-bar origin/still-and-stem
+```
+
+Choose a new output directory for subsequent builds. The assembled folder is ready to serve with any static file server.
