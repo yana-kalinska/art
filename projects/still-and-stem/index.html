@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e1b">
+  <meta name="description" content="Explore the floral arrangements of Still &amp; Stem.">
+  <title>Still &amp; Stem — Floral Boutique</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div class="atmosphere" aria-hidden="true" data-video="media/bouquet-background.mp4">
+      <div class="film">
+        <video class="is-front" muted playsinline preload="auto"></video>
+        <video muted playsinline preload="auto"></video>
+      </div>
+    </div>
+    <header class="header">
+      <button class="order-button" type="button" aria-haspopup="dialog">Order now <span aria-hidden="true">↗</span></button>
+    </header>
+    <main class="hero">
+      <nav class="bouquets" aria-label="Bouquet collection">
+        <ul>
+        <li><button type="button" class="bouquet-link">Blue Hour</button></li>
+        <li><button type="button" class="bouquet-link">Soft Focus</button></li>
+        <li><button type="button" class="bouquet-link">Black Cherry</button></li>
+        <li><button type="button" class="bouquet-link">Golden Hour</button></li>
+        <li><button type="button" class="bouquet-link">Vermilion</button></li>
+        <li><button type="button" class="bouquet-link">Night Garden</button></li>
+        <li><button type="button" class="bouquet-link">Oxblood</button></li>
+        </ul>
+      </nav>
+      <div class="hero-intro">
+        <h1>Flowers with<br>feeling.</h1>
+        <p>A floral boutique for gatherings, gifts, and flowers just because.</p>
+        <button class="order-button hero-order" type="button" aria-haspopup="dialog">Order a bouquet <span aria-hidden="true">↗</span></button>
+      </div>
+      <figure class="bouquet">
+        <div class="portraits">
+        <img class="portrait" aria-hidden="true" src="media/cut-blue-hour.webp" alt="Blue anthuriums and a cascade of violet orchids" decoding="async">
+        <img class="portrait" src="media/cut-soft-focus.webp" alt="Pink roses and burgundy chrysanthemums" aria-hidden="true" decoding="async">
+        <img class="portrait" src="media/cut-black-cherry.webp" alt="A bundle of dark burgundy calla lilies" aria-hidden="true" decoding="async">
+        <img class="portrait" src="media/cut-golden-hour.webp" alt="Peach roses, cream orchids and orange bird-of-paradise flowers" aria-hidden="true" decoding="async">
+        <img class="portrait" src="media/cut-vermilion.webp" alt="Red and cream flowers with bright berries and a red ribbon" aria-hidden="true" decoding="async">
+        <img class="portrait" src="media/cut-night-garden.webp" alt="Violet, burgundy and teal bouquet in black wrapping" aria-hidden="true" decoding="async">
+        <img class="portrait" src="media/cut-oxblood.webp" alt="Deep burgundy bouquet with anthurium and red berries" aria-hidden="true" decoding="async">
+        </div>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+    </main>
+    <footer class="footer">
+      <span>© 2026 · All rights reserved</span>
+      <a class="all-projects" href="../../index.html">Return to all projects</a>
+      <button class="privacy-link" type="button" aria-haspopup="dialog">Privacy policy</button>
+    </footer>
+  </div>
+  <canvas class="glass-cursor" width="96" height="96" aria-hidden="true"></canvas>
+  <dialog class="order-dialog" aria-labelledby="order-title">
+    <form method="dialog" class="close-form"><button aria-label="Close order inquiry">×</button></form>
+    <h2 id="order-title">Order inquiry</h2>
+    <p>Copy this inquiry to send to the boutique.</p>
+    <label for="order-bouquet">Bouquet</label>
+    <select id="order-bouquet"><option value="">General inquiry</option></select>
+    <label for="order-message">Your message</label>
+    <textarea id="order-message" rows="3" readonly></textarea>
+    <button type="button" class="copy-button">Copy inquiry</button>
+    <p class="copy-status" role="status"></p>
+  </dialog>
+  <dialog class="privacy-dialog" aria-labelledby="privacy-title">
+    <form method="dialog" class="close-form"><button aria-label="Close privacy policy">×</button></form>
+    <h2 id="privacy-title">Privacy policy</h2>
+    <p>This page uses no cookies or analytics. Bouquet selections stay in your browser. The order button prepares a message you can copy and send yourself. If you send that message, the service you use to send it handles it under its own privacy policy.</p>
+  </dialog>
+</body>
+</html>
